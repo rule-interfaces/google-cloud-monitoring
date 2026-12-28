@@ -1,0 +1,18 @@
+{
+  "namespace": "Google.CloudMonitoring",
+  "module": "Google CloudMonitoring",
+  "root": "/v3",
+  "spelling": {"verb": ":"},
+  "steps": {
+    "/v3/{parent_type}/{parent_id}": "parent",
+    "/v3/projects/{project_id}/metricDescriptors/{name}": "metricDescriptor",
+    "/v3/projects/{project_id}/monitoredResourceDescriptors/{name}": "monitoredResourceDescriptor"
+  },
+  "types": {
+    "Error": "ErrorCategory",
+    "Explicit": "ExplicitBuckets",
+    "Exponential": "ExponentialBuckets",
+    "GoogleMonitoringV3Range": "ValueRange",
+    "Linear": "LinearBuckets"
+  }
+}
