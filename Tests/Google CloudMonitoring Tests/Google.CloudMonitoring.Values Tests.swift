@@ -16,7 +16,7 @@ import Testing
     @Test
     func `a mask of two paths is made and sent`() throws {
         let mask = try #require(Google.ProtocolBuffers.FieldMask(jsonPaths: ["displayName", "userLabels"]))
-        let text = Coder.Text(mask).text
+        let text = try Coder.Text(mask).text
         #expect(text == "displayName,userLabels")
         #expect(Coder.Text<Google.ProtocolBuffers.FieldMask>(text: text).value == mask)
     }
