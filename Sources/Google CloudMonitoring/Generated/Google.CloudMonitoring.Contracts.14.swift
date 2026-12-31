@@ -30,6 +30,7 @@ extension GoogleCloudMonitoringContracts.API.Projects {
             func createService(projectId: String, _ request: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.CreateService) async throws(Google.CloudMonitoring.Failure)
             func query(
                 projectId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.Query2,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.Query
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.QueryTimeSeriesResponse
         }
@@ -78,6 +79,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Query: HTTP.Ope
         "v3/projects"
         \.projectId
         "timeSeries:query"
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.Query2.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.Query.self)
     }
 }
@@ -117,6 +119,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request {
         @Named("secondaryAggregation.perSeriesAligner")
         public var secondaryAggregationPerSeriesAligner: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.SecondaryAggregationPerSeriesAligner?
         public var view: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.View?
+        public var fields: String?
 
         public init(
             aggregationAlignmentPeriod: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
@@ -133,7 +136,8 @@ extension GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request {
             secondaryAggregationCrossSeriesReducer: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.SecondaryAggregationCrossSeriesReducer? = nil,
             secondaryAggregationGroupByFields: [String]? = nil,
             secondaryAggregationPerSeriesAligner: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.SecondaryAggregationPerSeriesAligner? = nil,
-            view: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.View? = nil
+            view: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.View? = nil,
+            fields: String? = nil
         ) {
             self.aggregationAlignmentPeriod = aggregationAlignmentPeriod
             self.aggregationCrossSeriesReducer = aggregationCrossSeriesReducer
@@ -150,6 +154,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request {
             self.secondaryAggregationGroupByFields = secondaryAggregationGroupByFields
             self.secondaryAggregationPerSeriesAligner = secondaryAggregationPerSeriesAligner
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -174,6 +179,17 @@ extension GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request {
 
         public init(timeSeries: [Google.CloudMonitoring.TimeSeries]) {
             self.timeSeries = timeSeries
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Query2: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

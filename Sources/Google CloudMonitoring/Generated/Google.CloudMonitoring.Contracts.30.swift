@@ -13,12 +13,14 @@ extension Google.CloudMonitoring.Path {
 
 extension Google.CloudMonitoring.Path.Project {
     public func collectdTimeSeries(
+        fields: String? = nil,
         collectdPayloads: [Google.CloudMonitoring.CollectdPayload]? = nil,
         collectdVersion: String? = nil,
         resource: Google.CloudMonitoring.MonitoredResource? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.CreateCollectdTimeSeriesResponse {
         try await self.contract.projects.collectdTimeSeries(
             projectId: self.projectId,
+            GoogleCloudMonitoringContracts.API.Projects.Request.CollectdTimeSeriesQuery(fields: fields),
             GoogleCloudMonitoringContracts.API.Projects.Request.CollectdTimeSeries(collectdPayloads: collectdPayloads, collectdVersion: collectdVersion, resource: resource)
         )
     }

@@ -141,12 +141,20 @@ extension GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Req
         @Named("pageToken")
         public var pageToken: String?
         public var view: GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Request.ListQuery.View?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, view: GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Request.ListQuery.View? = nil) {
+        public init(
+            filter: String? = nil,
+            pageSize: Int32? = nil,
+            pageToken: String? = nil,
+            view: GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Request.ListQuery.View? = nil,
+            fields: String? = nil
+        ) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -156,9 +164,11 @@ extension GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Req
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("serviceLevelObjectiveId")
         public var serviceLevelObjectiveId: String?
+        public var fields: String?
 
-        public init(serviceLevelObjectiveId: String? = nil) {
+        public init(serviceLevelObjectiveId: String? = nil, fields: String? = nil) {
             self.serviceLevelObjectiveId = serviceLevelObjectiveId
+            self.fields = fields
         }
     }
 }
@@ -203,9 +213,11 @@ extension GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Req
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var view: GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Request.GetQuery.View?
+        public var fields: String?
 
-        public init(view: GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Request.GetQuery.View? = nil) {
+        public init(view: GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Request.GetQuery.View? = nil, fields: String? = nil) {
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -215,9 +227,11 @@ extension GoogleCloudMonitoringContracts.API.Services.ServiceLevelObjectives.Req
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

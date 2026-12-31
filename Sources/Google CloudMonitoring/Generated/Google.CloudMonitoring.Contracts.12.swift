@@ -26,12 +26,14 @@ extension GoogleCloudMonitoringContracts.API.Projects {
             func getVerificationCode(
                 projectId: String,
                 notificationChannelId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.GetVerificationCodeQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.GetVerificationCode
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.GetNotificationChannelVerificationCodeResponse
             func sendVerificationCode(projectId: String, notificationChannelId: String, _ request: JSON) async throws(Google.CloudMonitoring.Failure)
             func verify(
                 projectId: String,
                 notificationChannelId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.VerifyQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.Verify
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannel
             func list(
@@ -40,9 +42,14 @@ extension GoogleCloudMonitoringContracts.API.Projects {
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListNotificationChannelsResponse
             func create(
                 projectId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.CreateQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.Create
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannel
-            func get(projectId: String, notificationChannelId: String) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannel
+            func get(
+                projectId: String,
+                notificationChannelId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.GetQuery
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannel
             func update(
                 projectId: String,
                 notificationChannelId: String,
@@ -78,6 +85,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Creat
         "v3/projects"
         \.projectId
         "notificationChannels"
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.CreateQuery.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.Create.self)
     }
 }
@@ -90,6 +98,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Get: 
         \.projectId
         "notificationChannels"
         \.notificationChannelId
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.GetQuery.self)
     }
 }
 
@@ -126,6 +135,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.GetVe
         \.projectId
         "notificationChannels"
         HTTP.Segment.Value<String>(ending: ":getVerificationCode")
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.GetVerificationCodeQuery.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.GetVerificationCode.self)
     }
 }
@@ -150,6 +160,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Verif
         \.projectId
         "notificationChannels"
         HTTP.Segment.Value<String>(ending: ":verify")
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.VerifyQuery.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.Verify.self)
     }
 }
@@ -168,12 +179,25 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Reque
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -225,12 +249,25 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Reque
 
 extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -292,6 +329,17 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Reque
 }
 
 extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetVerificationCodeQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GetVerificationCode: Hashable, Sendable, JSON.Coded {
         @Named("expireTime")
@@ -299,6 +347,17 @@ extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Reque
 
         public init(expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
             self.expireTime = expireTime
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct VerifyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

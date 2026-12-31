@@ -1,4 +1,6 @@
+public import Coder
 public import Google_CloudMonitoring_Types
+public import Google_Protocol_Buffers
 
 extension Google.CloudMonitoring.Path.Project {
     public struct Snooze: Sendable {
@@ -13,14 +15,23 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.Snooze {
-    public func get() async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze {
-        try await self.contract.projects.snoozes.get(projectId: self.projectId, snoozeId: self.snoozeId)
+    public func get(fields: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze {
+        try await self.contract.projects.snoozes.get(projectId: self.projectId, snoozeId: self.snoozeId, GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.GetQuery(fields: fields))
     }
 
     public func update(
-        _ query: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.UpdateQuery,
-        _ request: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.Update
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil,
+        criteria: Google.CloudMonitoring.Criteria? = nil,
+        displayName: String? = nil,
+        interval: Google.CloudMonitoring.TimeInterval? = nil,
+        name: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze {
-        try await self.contract.projects.snoozes.update(projectId: self.projectId, snoozeId: self.snoozeId, query, request)
+        try await self.contract.projects.snoozes.update(
+            projectId: self.projectId,
+            snoozeId: self.snoozeId,
+            GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.UpdateQuery(updateMask: updateMask, fields: fields),
+            GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.Update(criteria: criteria, displayName: displayName, interval: interval, name: name)
+        )
     }
 }

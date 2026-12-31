@@ -16,11 +16,12 @@ extension Google.CloudMonitoring.Path.Project.Alerts {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListAlertsResponse {
         try await self.contract.projects.alerts.list(
             projectId: self.projectId,
-            GoogleCloudMonitoringContracts.API.Projects.Alerts.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleCloudMonitoringContracts.API.Projects.Alerts.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

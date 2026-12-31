@@ -25,7 +25,11 @@ extension GoogleCloudMonitoringContracts.API.Projects {
                 _ query: GoogleCloudMonitoringContracts.API.Projects.Groups.Request.CreateQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.Groups.Request.Create
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Group
-            func get(projectId: String, groupId: String) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Group
+            func get(
+                projectId: String,
+                groupId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.Groups.Request.GetQuery
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Group
             func replace(
                 projectId: String,
                 groupId: String,
@@ -70,6 +74,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.Groups.Get: HTTP.Operation
         \.projectId
         "groups"
         \.groupId
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.Groups.Request.GetQuery.self)
     }
 }
 
@@ -115,13 +120,15 @@ extension GoogleCloudMonitoringContracts.API.Projects.Groups.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(ancestorsOfGroup: String? = nil, childrenOfGroup: String? = nil, descendantsOfGroup: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(ancestorsOfGroup: String? = nil, childrenOfGroup: String? = nil, descendantsOfGroup: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.ancestorsOfGroup = ancestorsOfGroup
             self.childrenOfGroup = childrenOfGroup
             self.descendantsOfGroup = descendantsOfGroup
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -131,9 +138,11 @@ extension GoogleCloudMonitoringContracts.API.Projects.Groups.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("validateOnly")
         public var validateOnly: Bool?
+        public var fields: String?
 
-        public init(validateOnly: Bool? = nil) {
+        public init(validateOnly: Bool? = nil, fields: String? = nil) {
             self.validateOnly = validateOnly
+            self.fields = fields
         }
     }
 }
@@ -162,12 +171,25 @@ extension GoogleCloudMonitoringContracts.API.Projects.Groups.Request {
 
 extension GoogleCloudMonitoringContracts.API.Projects.Groups.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.Groups.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
         @Named("validateOnly")
         public var validateOnly: Bool?
+        public var fields: String?
 
-        public init(validateOnly: Bool? = nil) {
+        public init(validateOnly: Bool? = nil, fields: String? = nil) {
             self.validateOnly = validateOnly
+            self.fields = fields
         }
     }
 }

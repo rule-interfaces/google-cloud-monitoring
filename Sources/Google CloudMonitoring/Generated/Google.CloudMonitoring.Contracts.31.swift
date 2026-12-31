@@ -16,15 +16,17 @@ extension Google.CloudMonitoring.Path.Project.AlertPolicies {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListAlertPoliciesResponse {
         try await self.contract.projects.alertPolicies.list(
             projectId: self.projectId,
-            GoogleCloudMonitoringContracts.API.Projects.AlertPolicies.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleCloudMonitoringContracts.API.Projects.AlertPolicies.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         alertStrategy: Google.CloudMonitoring.AlertStrategy? = nil,
         combiner: GoogleCloudMonitoringContracts.API.Projects.AlertPolicies.Request.Create.Combiner? = nil,
         conditions: [Google.CloudMonitoring.Condition]? = nil,
@@ -41,6 +43,7 @@ extension Google.CloudMonitoring.Path.Project.AlertPolicies {
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.AlertPolicy {
         try await self.contract.projects.alertPolicies.create(
             projectId: self.projectId,
+            GoogleCloudMonitoringContracts.API.Projects.AlertPolicies.Request.CreateQuery(fields: fields),
             GoogleCloudMonitoringContracts.API.Projects.AlertPolicies.Request.Create(
                 alertStrategy: alertStrategy,
                 combiner: combiner,

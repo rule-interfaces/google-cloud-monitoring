@@ -15,11 +15,12 @@ extension Google.CloudMonitoring.Path.Project.MonitoredResourceDescriptors {
     public func list(
         filter: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListMonitoredResourceDescriptorsResponse {
         try await self.contract.projects.monitoredResourceDescriptors.list(
             projectId: self.projectId,
-            GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

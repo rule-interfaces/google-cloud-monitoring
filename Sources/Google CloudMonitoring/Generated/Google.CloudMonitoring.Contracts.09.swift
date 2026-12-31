@@ -22,9 +22,14 @@ extension GoogleCloudMonitoringContracts.API.Projects {
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListMetricDescriptorsResponse
             func create(
                 projectId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.CreateQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.Create
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MetricDescriptor
-            func get(projectId: String, name: String) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MetricDescriptor
+            func get(
+                projectId: String,
+                name: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.GetQuery
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MetricDescriptor
             func delete(projectId: String, name: String) async throws(Google.CloudMonitoring.Failure)
         }
     }
@@ -50,6 +55,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Create: 
         "v3/projects"
         \.projectId
         "metricDescriptors"
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.CreateQuery.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.Create.self)
     }
 }
@@ -62,6 +68,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Get: HTT
         \.projectId
         "metricDescriptors"
         HTTP.Segments.Reserved<String>()
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.GetQuery.self)
     }
 }
 
@@ -90,12 +97,25 @@ extension GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request 
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(activeOnly: Bool? = nil, filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(activeOnly: Bool? = nil, filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.activeOnly = activeOnly
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -144,6 +164,17 @@ extension GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request 
             self.type = type
             self.unit = unit
             self.valueType = valueType
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

@@ -23,8 +23,16 @@ extension GoogleCloudMonitoringContracts.API.Projects {
                 projectId: String,
                 _ query: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.ListQuery
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListSnoozesResponse
-            func create(projectId: String, _ request: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.Create) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze
-            func get(projectId: String, snoozeId: String) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze
+            func create(
+                projectId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.CreateQuery,
+                _ request: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.Create
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze
+            func get(
+                projectId: String,
+                snoozeId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.GetQuery
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Snooze
             func update(
                 projectId: String,
                 snoozeId: String,
@@ -55,6 +63,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Create: HTTP.Opera
         "v3/projects"
         \.projectId
         "snoozes"
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.CreateQuery.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.Create.self)
     }
 }
@@ -67,6 +76,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Get: HTTP.Operatio
         \.projectId
         "snoozes"
         \.snoozeId
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request.GetQuery.self)
     }
 }
 
@@ -95,11 +105,24 @@ extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -124,12 +147,25 @@ extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request {
 
 extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.Snoozes.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

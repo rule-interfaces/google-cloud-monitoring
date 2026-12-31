@@ -1,6 +1,9 @@
 import Coder_Macros
+public import Form
+public import Form_Macros
 public import Google_CloudMonitoring_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -24,6 +27,7 @@ extension GoogleCloudMonitoringContracts.API {
             var uptimeCheckConfigs: GoogleCloudMonitoringContracts.API.Projects.UptimeCheckConfigs { get }
             func collectdTimeSeries(
                 projectId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.Request.CollectdTimeSeriesQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Projects.Request.CollectdTimeSeries
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.CreateCollectdTimeSeriesResponse
         }
@@ -39,12 +43,24 @@ extension GoogleCloudMonitoringContracts.API.Projects.CollectdTimeSeries: HTTP.O
         "v3/projects"
         \.projectId
         "collectdTimeSeries"
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.Request.CollectdTimeSeriesQuery.self)
         HTTP.Body.json(GoogleCloudMonitoringContracts.API.Projects.Request.CollectdTimeSeries.self)
     }
 }
 
 extension GoogleCloudMonitoringContracts.API.Projects {
     public enum Request {}
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CollectdTimeSeriesQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleCloudMonitoringContracts.API.Projects.Request {

@@ -13,7 +13,11 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.MonitoredResourceDescriptor {
-    public func get() async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MonitoredResourceDescriptor {
-        try await self.contract.projects.monitoredResourceDescriptors.get(projectId: self.projectId, name: self.name)
+    public func get(fields: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MonitoredResourceDescriptor {
+        try await self.contract.projects.monitoredResourceDescriptors.get(
+            projectId: self.projectId,
+            name: self.name,
+            GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request.GetQuery(fields: fields)
+        )
     }
 }

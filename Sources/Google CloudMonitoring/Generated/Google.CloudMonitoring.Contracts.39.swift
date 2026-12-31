@@ -30,7 +30,8 @@ extension Google.CloudMonitoring.Path.Project.TimeSeries {
         secondaryAggregationCrossSeriesReducer: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.SecondaryAggregationCrossSeriesReducer? = nil,
         secondaryAggregationGroupByFields: [String]? = nil,
         secondaryAggregationPerSeriesAligner: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.SecondaryAggregationPerSeriesAligner? = nil,
-        view: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.View? = nil
+        view: GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.ListQuery.View? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListTimeSeriesResponse {
         try await self.contract.projects.timeSeries.list(
             projectId: self.projectId,
@@ -49,7 +50,8 @@ extension Google.CloudMonitoring.Path.Project.TimeSeries {
                 secondaryAggregationCrossSeriesReducer: secondaryAggregationCrossSeriesReducer,
                 secondaryAggregationGroupByFields: secondaryAggregationGroupByFields,
                 secondaryAggregationPerSeriesAligner: secondaryAggregationPerSeriesAligner,
-                view: view
+                view: view,
+                fields: fields
             )
         )
     }
@@ -62,9 +64,16 @@ extension Google.CloudMonitoring.Path.Project.TimeSeries {
         try await self.contract.projects.timeSeries.createService(projectId: self.projectId, GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.CreateService(timeSeries: timeSeries))
     }
 
-    public func query(query: String, pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.QueryTimeSeriesResponse {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func query(
+        query: String,
+        fields: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil
+    ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.QueryTimeSeriesResponse {
         try await self.contract.projects.timeSeries.query(
             projectId: self.projectId,
+            GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.Query2(fields: fields),
             GoogleCloudMonitoringContracts.API.Projects.TimeSeries.Request.Query(query: query, pageSize: pageSize, pageToken: pageToken)
         )
     }

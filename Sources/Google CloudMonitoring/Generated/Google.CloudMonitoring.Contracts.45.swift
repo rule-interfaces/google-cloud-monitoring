@@ -13,8 +13,12 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.MetricDescriptor {
-    public func get() async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MetricDescriptor {
-        try await self.contract.projects.metricDescriptors.get(projectId: self.projectId, name: self.name)
+    public func get(fields: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MetricDescriptor {
+        try await self.contract.projects.metricDescriptors.get(
+            projectId: self.projectId,
+            name: self.name,
+            GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.CloudMonitoring.Failure) { try await self.contract.projects.metricDescriptors.delete(projectId: self.projectId, name: self.name) }

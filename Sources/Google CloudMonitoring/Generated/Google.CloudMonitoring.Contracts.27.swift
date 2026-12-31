@@ -30,7 +30,8 @@ extension Google.CloudMonitoring.Path.Folder.TimeSeries {
         secondaryAggregationCrossSeriesReducer: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.SecondaryAggregationCrossSeriesReducer? = nil,
         secondaryAggregationGroupByFields: [String]? = nil,
         secondaryAggregationPerSeriesAligner: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.SecondaryAggregationPerSeriesAligner? = nil,
-        view: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.View? = nil
+        view: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.View? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListTimeSeriesResponse {
         try await self.contract.folders.timeSeries.list(
             folderId: self.folderId,
@@ -49,7 +50,8 @@ extension Google.CloudMonitoring.Path.Folder.TimeSeries {
                 secondaryAggregationCrossSeriesReducer: secondaryAggregationCrossSeriesReducer,
                 secondaryAggregationGroupByFields: secondaryAggregationGroupByFields,
                 secondaryAggregationPerSeriesAligner: secondaryAggregationPerSeriesAligner,
-                view: view
+                view: view,
+                fields: fields
             )
         )
     }

@@ -15,7 +15,11 @@ extension GoogleCloudMonitoringContracts.API.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct MonitoredResourceDescriptors: MonitoredResourceDescriptors.Interface, Sendable {
         public protocol Interface {
-            func get(projectId: String, name: String) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MonitoredResourceDescriptor
+            func get(
+                projectId: String,
+                name: String,
+                _ query: GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request.GetQuery
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MonitoredResourceDescriptor
             func list(
                 projectId: String,
                 _ query: GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request.ListQuery
@@ -34,6 +38,7 @@ extension GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescripto
         \.projectId
         "monitoredResourceDescriptors"
         HTTP.Segments.Reserved<String>()
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request.GetQuery.self)
     }
 }
 
@@ -54,17 +59,30 @@ extension GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescripto
 
 extension GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Projects.MonitoredResourceDescriptors.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

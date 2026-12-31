@@ -13,5 +13,7 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.Alert {
-    public func get() async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Alert { try await self.contract.projects.alerts.get(projectId: self.projectId, alertId: self.alertId) }
+    public func get(fields: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Alert {
+        try await self.contract.projects.alerts.get(projectId: self.projectId, alertId: self.alertId, GoogleCloudMonitoringContracts.API.Projects.Alerts.Request.GetQuery(fields: fields))
+    }
 }

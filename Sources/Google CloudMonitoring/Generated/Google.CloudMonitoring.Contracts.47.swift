@@ -15,7 +15,11 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.NotificationChannelDescriptor {
-    public func get() async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannelDescriptor {
-        try await self.contract.projects.notificationChannelDescriptors.get(projectId: self.projectId, notificationChannelDescriptorId: self.notificationChannelDescriptorId)
+    public func get(fields: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannelDescriptor {
+        try await self.contract.projects.notificationChannelDescriptors.get(
+            projectId: self.projectId,
+            notificationChannelDescriptorId: self.notificationChannelDescriptorId,
+            GoogleCloudMonitoringContracts.API.Projects.NotificationChannelDescriptors.Request.GetQuery(fields: fields)
+        )
     }
 }

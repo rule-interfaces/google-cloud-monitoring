@@ -12,10 +12,14 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.NotificationChannelDescriptors {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListNotificationChannelDescriptorsResponse {
+    public func list(
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListNotificationChannelDescriptorsResponse {
         try await self.contract.projects.notificationChannelDescriptors.list(
             projectId: self.projectId,
-            GoogleCloudMonitoringContracts.API.Projects.NotificationChannelDescriptors.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleCloudMonitoringContracts.API.Projects.NotificationChannelDescriptors.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

@@ -77,6 +77,7 @@ extension GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request {
         @Named("secondaryAggregation.perSeriesAligner")
         public var secondaryAggregationPerSeriesAligner: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.SecondaryAggregationPerSeriesAligner?
         public var view: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.View?
+        public var fields: String?
 
         public init(
             aggregationAlignmentPeriod: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
@@ -93,7 +94,8 @@ extension GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request {
             secondaryAggregationCrossSeriesReducer: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.SecondaryAggregationCrossSeriesReducer? = nil,
             secondaryAggregationGroupByFields: [String]? = nil,
             secondaryAggregationPerSeriesAligner: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.SecondaryAggregationPerSeriesAligner? = nil,
-            view: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.View? = nil
+            view: GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request.ListQuery.View? = nil,
+            fields: String? = nil
         ) {
             self.aggregationAlignmentPeriod = aggregationAlignmentPeriod
             self.aggregationCrossSeriesReducer = aggregationCrossSeriesReducer
@@ -110,6 +112,7 @@ extension GoogleCloudMonitoringContracts.API.Folders.TimeSeries.Request {
             self.secondaryAggregationGroupByFields = secondaryAggregationGroupByFields
             self.secondaryAggregationPerSeriesAligner = secondaryAggregationPerSeriesAligner
             self.view = view
+            self.fields = fields
         }
     }
 }

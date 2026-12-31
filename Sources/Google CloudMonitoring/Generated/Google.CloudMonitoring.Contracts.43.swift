@@ -13,13 +13,25 @@ extension Google.CloudMonitoring.Path.Project {
 }
 
 extension Google.CloudMonitoring.Path.Project.Group {
-    public func get() async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Group { try await self.contract.projects.groups.get(projectId: self.projectId, groupId: self.groupId) }
+    public func get(fields: String? = nil) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Group {
+        try await self.contract.projects.groups.get(projectId: self.projectId, groupId: self.groupId, GoogleCloudMonitoringContracts.API.Projects.Groups.Request.GetQuery(fields: fields))
+    }
 
     public func replace(
-        _ query: GoogleCloudMonitoringContracts.API.Projects.Groups.Request.ReplaceQuery,
-        _ request: GoogleCloudMonitoringContracts.API.Projects.Groups.Request.Replace
+        validateOnly: Bool? = nil,
+        fields: String? = nil,
+        displayName: String? = nil,
+        filter: String? = nil,
+        isCluster: Bool? = nil,
+        name: String? = nil,
+        parentName: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Group {
-        try await self.contract.projects.groups.replace(projectId: self.projectId, groupId: self.groupId, query, request)
+        try await self.contract.projects.groups.replace(
+            projectId: self.projectId,
+            groupId: self.groupId,
+            GoogleCloudMonitoringContracts.API.Projects.Groups.Request.ReplaceQuery(validateOnly: validateOnly, fields: fields),
+            GoogleCloudMonitoringContracts.API.Projects.Groups.Request.Replace(displayName: displayName, filter: filter, isCluster: isCluster, name: name, parentName: parentName)
+        )
     }
 
     public func delete(recursive: Bool? = nil) async throws(Google.CloudMonitoring.Failure) {

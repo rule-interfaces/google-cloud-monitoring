@@ -16,15 +16,17 @@ extension Google.CloudMonitoring.Path.Project.MetricDescriptors {
         activeOnly: Bool? = nil,
         filter: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListMetricDescriptorsResponse {
         try await self.contract.projects.metricDescriptors.list(
             projectId: self.projectId,
-            GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.ListQuery(activeOnly: activeOnly, filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.ListQuery(activeOnly: activeOnly, filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         description: String? = nil,
         displayName: String? = nil,
         labels: [Google.CloudMonitoring.LabelDescriptor]? = nil,
@@ -39,6 +41,7 @@ extension Google.CloudMonitoring.Path.Project.MetricDescriptors {
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.MetricDescriptor {
         try await self.contract.projects.metricDescriptors.create(
             projectId: self.projectId,
+            GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.CreateQuery(fields: fields),
             GoogleCloudMonitoringContracts.API.Projects.MetricDescriptors.Request.Create(
                 description: description,
                 displayName: displayName,

@@ -31,7 +31,12 @@ extension GoogleCloudMonitoringContracts.API {
                 _ query: GoogleCloudMonitoringContracts.API.Services.Request.CreateQuery,
                 _ request: GoogleCloudMonitoringContracts.API.Services.Request.Create
             ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Service
-            func get(parentType: String, parentId: String, serviceId: String) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Service
+            func get(
+                parentType: String,
+                parentId: String,
+                serviceId: String,
+                _ query: GoogleCloudMonitoringContracts.API.Services.Request.GetQuery
+            ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.Service
             func update(
                 parentType: String,
                 parentId: String,
@@ -80,6 +85,7 @@ extension GoogleCloudMonitoringContracts.API.Services.Get: HTTP.Operation {
         \.parentId
         "services"
         \.serviceId
+        HTTP.Query.form(GoogleCloudMonitoringContracts.API.Services.Request.GetQuery.self)
     }
 }
 
@@ -121,11 +127,13 @@ extension GoogleCloudMonitoringContracts.API.Services.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -135,9 +143,11 @@ extension GoogleCloudMonitoringContracts.API.Services.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("serviceId")
         public var serviceId: String?
+        public var fields: String?
 
-        public init(serviceId: String? = nil) {
+        public init(serviceId: String? = nil, fields: String? = nil) {
             self.serviceId = serviceId
+            self.fields = fields
         }
     }
 }
@@ -212,12 +222,25 @@ extension GoogleCloudMonitoringContracts.API.Services.Request {
 
 extension GoogleCloudMonitoringContracts.API.Services.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudMonitoringContracts.API.Services.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

@@ -16,15 +16,17 @@ extension Google.CloudMonitoring.Path.Project.NotificationChannels {
         filter: String? = nil,
         orderBy: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListNotificationChannelsResponse {
         try await self.contract.projects.notificationChannels.list(
             projectId: self.projectId,
-            GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken)
+            GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.ListQuery(filter: filter, orderBy: orderBy, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         creationRecord: Google.CloudMonitoring.MutationRecord? = nil,
         description: String? = nil,
         displayName: String? = nil,
@@ -38,6 +40,7 @@ extension Google.CloudMonitoring.Path.Project.NotificationChannels {
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.NotificationChannel {
         try await self.contract.projects.notificationChannels.create(
             projectId: self.projectId,
+            GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.CreateQuery(fields: fields),
             GoogleCloudMonitoringContracts.API.Projects.NotificationChannels.Request.Create(
                 creationRecord: creationRecord,
                 description: description,

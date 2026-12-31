@@ -20,7 +20,8 @@ extension Google.CloudMonitoring.Path.Project.Group.Members {
         intervalEndTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         intervalStartTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.CloudMonitoring.Failure) -> Google.CloudMonitoring.ListGroupMembersResponse {
         try await self.contract.projects.groups.members.list(
             projectId: self.projectId,
@@ -30,7 +31,8 @@ extension Google.CloudMonitoring.Path.Project.Group.Members {
                 intervalEndTime: intervalEndTime,
                 intervalStartTime: intervalStartTime,
                 pageSize: pageSize,
-                pageToken: pageToken
+                pageToken: pageToken,
+                fields: fields
             )
         )
     }
