@@ -24,4 +24,27 @@ extension `Google.CloudMonitoring.API.Laws Tests` {
         #expect(request.target.reference == target)
         #expect(try Google.CloudMonitoring.API.Laws.reads(call))
     }
+
+    @Test
+    func `each nested interface reads back a call through its own router`() throws {
+        #expect(try Google.CloudMonitoring.API.Folders.Laws.reads(.timeSeries(.list(.init(folderId: "x", .init())))))
+        #expect(try Google.CloudMonitoring.API.Folders.TimeSeries.Laws.reads(.list(.init(folderId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Organizations.Laws.reads(.timeSeries(.list(.init(organizationId: "x", .init())))))
+        #expect(try Google.CloudMonitoring.API.Organizations.TimeSeries.Laws.reads(.list(.init(organizationId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.Laws.reads(.collectdTimeSeries(.init(projectId: "x", .init(), .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.AlertPolicies.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.Alerts.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.Groups.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.Groups.Members.Laws.reads(.list(.init(projectId: "x", groupId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.MetricDescriptors.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.MonitoredResourceDescriptors.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.NotificationChannelDescriptors.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.NotificationChannels.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.Snoozes.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.TimeSeries.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Projects.UptimeCheckConfigs.Laws.reads(.list(.init(projectId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Services.Laws.reads(.list(.init(parentType: "x", parentId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.Services.ServiceLevelObjectives.Laws.reads(.list(.init(parentType: "x", parentId: "x", serviceId: "x", .init()))))
+        #expect(try Google.CloudMonitoring.API.UptimeCheckIps.Laws.reads(.list(.init(.init()))))
+    }
 }
